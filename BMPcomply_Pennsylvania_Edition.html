@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMPcomply - Pennsylvania Edition | Post-Construction BMP Inspection</title>
+<style>
+:root{--ink:#1c2b2a;--bg:#edf0ea;--line:#c5cec4;--g:#2d6a4f;--r:#a4262c;--a:#a85a00;--mut:#59695f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 16px 8px}
+header h1{font:700 18px Charter,Georgia,serif;margin:0}header p{margin:2px 0 0;font-size:13px;opacity:.8}
+#sumbar{position:sticky;top:0;z-index:5;background:var(--ink);padding:4px 16px 8px}#sum{display:flex;gap:6px;overflow-x:auto}#sum .b{white-space:nowrap;flex:none}
+.b{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:#dfe6dd;color:var(--ink)}
+.b.y{background:#cfe8d9;color:#17492f}.b.n{background:#f6d4d4;color:#7a1a1f}.b.w{background:#fbe3c2;color:#6d3b00}
+main{max-width:860px;margin:0 auto;padding:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+summary{cursor:pointer;padding:14px;font:700 17px Charter,Georgia,serif;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:48px}
+details>div.body{padding:0 14px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut);font-weight:600}.f.full{grid-column:1/-1}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]),select,textarea{border:1px solid #9aa89c;border-radius:6px;padding:10px;background:#fff;width:100%;min-height:44px}
+:focus-visible{outline:3px solid #2f7fd1;outline-offset:1px}
+.cbs>label{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px}.cbs input[type=checkbox]{width:22px;height:22px}.b:empty{display:none}
+.cond[hidden]{display:none}.cond{margin:8px 0}
+.card{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:10px;margin:10px 0;background:#fcfdfb}
+.card.ok{border-left-color:var(--g)}.card.def{border-left-color:var(--r);background:#fdf3f2}.card.na{border-left-color:#8b958d}
+.card p{margin:4px 0 8px;font-size:14px}.card .nt{margin-top:8px}.card .nt[hidden]{display:none}
+button{border:0;border-radius:6px;padding:12px 16px;background:var(--g);color:#fff;font-weight:700;cursor:pointer;min-height:46px}
+button.s{background:#e3e8e1;color:var(--ink)}button.d{background:var(--r)}button.pulse{animation:p 1.2s 3}
+@keyframes p{50%{box-shadow:0 0 0 6px #f0b9a0}}
+.warn{background:#fbe3c2;border-left:6px solid var(--a);padding:10px;border-radius:6px;margin:8px 0;font-size:14px}.warn[hidden]{display:none}
+.ph{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin:10px 0}.ph img{width:100px;height:100px;object-fit:cover;border-radius:6px}
+#sig{width:100%;aspect-ratio:700/240;height:auto;display:block;border:2px dashed #7d8b80;border-radius:6px;background:#fff;touch-action:none}
+.cert{font-size:14px;background:#f4f6f2;padding:10px;border-radius:6px;border:1px solid var(--line)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 10px}
+footer.lg{font-size:12px;color:var(--mut);padding:8px 0 80px}footer.lg label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);font-weight:600}footer.lg input[type=checkbox]{width:22px;height:22px}
+[hidden]{display:none!important}.btn{display:inline-flex;align-items:center;border-radius:6px;padding:12px 16px;background:var(--g);color:#fff;font-weight:700;cursor:pointer;min-height:46px}.btn.s{background:#e3e8e1;color:var(--ink)}
+@page{size:letter;margin:.5in}@media print{body.pr>*:not(#rw){display:none!important}body.pr #rw{position:static;width:auto}}
+#toast{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:9}
+#rw{position:fixed;left:-10000px;top:0;width:7.5in}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:56px}
+button,.btn,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+input[type=checkbox]{flex:none}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.grid>*,.ph>*{min-width:0}
+summary{list-style:none;justify-content:flex-start}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:1;order:1}summary .b{order:2}summary::after{content:"\25BE";order:3}details[open]>summary::after{content:"\25B4"}
+.btn{text-decoration:none;justify-content:center}
+@media(max-width:600px){.bar>button{flex:1 1 100%}.bar>.btn{flex:1 1 140px}header h1{font-size:17px}}
+</style></head><body>
+<header><h1>BMPcomply - Pennsylvania Edition</h1>
+<p>Post-construction stormwater BMP (PCSM) inspection · independent tool, not a DEP form · progress saves on this device</p></header><div id="sumbar"><div id="sum"></div></div>
+<main id="app"><div class="warn" style="margin:12px 0"><b>Loading the form…</b> If this message stays, your viewer is not running scripts. That happens when an .html file is opened from Files, Mail or iCloud. Open the form from a web link in Safari instead.</div></main><div id="toast"></div><div id="rw"></div>
+<script>addEventListener("error",function(e){var m=document.getElementById("app");if(m&&!document.querySelector("details")){var d=document.createElement("div");d.className="warn";d.style.margin="12px 0";d.textContent="Error: "+(e.message||"script failed")+(e.lineno?" (line "+e.lineno+")":"");m.appendChild(d)}})</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>addEventListener('load',()=>{if(!window.html2pdf){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js';document.head.appendChild(s)}})</script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COUNTIES='Adams,Allegheny,Armstrong,Beaver,Bedford,Berks,Blair,Bradford,Bucks,Butler,Cambria,Cameron,Carbon,Centre,Chester,Clarion,Clearfield,Clinton,Columbia,Crawford,Cumberland,Dauphin,Delaware,Elk,Erie,Fayette,Forest,Franklin,Fulton,Greene,Huntingdon,Indiana,Jefferson,Juniata,Lackawanna,Lancaster,Lawrence,Lebanon,Lehigh,Luzerne,Lycoming,McKean,Mercer,Mifflin,Monroe,Montgomery,Montour,Northampton,Northumberland,Perry,Philadelphia,Pike,Potter,Schuylkill,Snyder,Somerset,Sullivan,Susquehanna,Tioga,Union,Venango,Warren,Washington,Wayne,Westmoreland,Wyoming,York'.split(',');
+const ITEMS=[
+['Plans, Records & Responsible Party','Are the approved PCSM plan, long-term O&M plan/schedule, record drawings, and prior inspection and maintenance records for this BMP kept available for review (25 Pa. Code § 102.8(j)), and is the party responsible for O&M identified and current?'],
+['Recorded Instrument & Access','Is the recorded instrument identifying this BMP and providing access for O&M (25 Pa. Code § 102.8(m)(2)) on file, and can crews and equipment reach the BMP?'],
+['BMP Presence & Conformance','Is the BMP present, in the location and configuration shown on the approved plan or record drawings, and free of unauthorized alterations, removals, or encroachments?'],
+['Inlets, Outlets & Discharge Points','Are the inlets, outlets, pipes, and discharge points free of clogging, debris, scour, erosion, and sediment deposition, including at the receiving water or downstream area?'],
+['Sediment & Debris Accumulation','Is sediment, trash, or debris in forebays, sumps, inlets, manholes, and basin bottoms below the cleanout thresholds in the O&M plan?'],
+['Vegetation','Is vegetation in BMPs, swales, buffers, and basin slopes healthy, dense, and maintained per the O&M plan (no bare areas, dead plantings, invasive species, or unplanned woody growth)?'],
+['Slopes, Embankments & Stabilization','Are embankments, side slopes, and the surrounding drainage area stable and free of rills, gullies, slumping, seepage, or settlement?'],
+['Infiltration Performance','If this is an infiltration BMP (otherwise N/A), does it drain within its design drawdown time, with no prolonged ponding, surface crusting, or standing water after storms?'],
+['Compaction & Surface Loading','If infiltration areas or pervious surfaces are present (otherwise N/A), are they protected from compaction, vehicle traffic, stockpiling, and sediment-laden runoff, and are porous surfaces clean and draining?'],
+['Structural Components','Are risers, spillways, weirs, orifices, trash racks, headwalls, pipes, and manufactured devices intact, functioning, and free of cracks, corrosion, leaks, or blockage?'],
+['Pretreatment Measures','Are pretreatment features (forebays, filter strips, level spreaders, sumps, filters) present and working as designed?'],
+['Overflow & Emergency Flow Paths','Are overflow structures and emergency spillway/flow paths clear, stable, and capable of safely passing flows?'],
+['Drainage Area Changes','Has anything changed in the contributing drainage area (new impervious cover, regrading, construction by others, altered flow paths) that could affect BMP function?'],
+['Pollutants & Illicit Discharges','Is the area free of spills, dumping, sheens, odors, illicit discharges, and improper storage of salt, chemicals, or yard waste?'],
+['Nuisance Conditions','Is the BMP free of mosquito breeding, burrowing animals, excessive algae, or other nuisance conditions?'],
+['Safety, Fencing & Signage','Are fencing, signage, and markers intact, and are there no safety hazards at the BMP?'],
+['Maintenance Performed & Prior Deficiencies','Has the routine maintenance required by the O&M plan been done and documented since the last inspection, and have earlier deficiencies been corrected?']];
+const CERT='I certify under penalty of law that this document and all attachments were prepared under my direction or supervision in accordance with a system designed to assure that qualified personnel properly gathered and evaluated the information submitted. Based on my inquiry of the person or persons who manage the system, or those persons directly responsible for gathering the information, the information submitted is, to the best of my knowledge and belief, true, accurate, and complete. I am aware that there are significant penalties for submitting false information, including the possibility of fine and imprisonment for knowing violations. See 18 Pa. C.S. § 4904 (relating to unsworn falsification to authorities).';
+const CFG={name:'BMPcomply',state:'Pennsylvania Edition',agency:'Pennsylvania Department of Environmental Protection',key:'bmpcomply_pennsylvania_pcsm'};
+const NOTICE=`<div class="warn" style="margin-top:0"><b>${CFG.name} is an independent tool, not an agency form.</b> It has not been reviewed, approved, certified, or endorsed by the ${CFG.agency}. This report covers one post-construction BMP that is already built; use a separate report for each BMP. Inspection frequency and criteria depend on your long-term O&amp;M plan, approved PCSM plan, recorded instrument, permit, local ordinance, and the type of BMP. The checklist is a general template: confirm it against those documents and record site-specific items. Thresholds such as drawdown times and cleanout levels come from your design and O&amp;M plan.</div>`;
+const LIAB=`${CFG.name} is an independent inspection-recording tool. It is not affiliated with, and has not been reviewed, approved, certified, or endorsed by, the ${CFG.agency} or any other government agency. The checklist is a general template and may not include every requirement that applies to your site; inspection, recordkeeping, and reporting requirements vary by permit, approved plans, local ordinance, and BMP type. The user is solely responsible for the accuracy and completeness of the information entered, for identifying and meeting all applicable legal, permit, and plan requirements, and for confirming that any report produced satisfies them. This tool and its reports are provided “as is,” without warranties of any kind, and are not legal, engineering, or compliance advice. To the fullest extent permitted by law, the creators of ${CFG.name} are not liable for any claims, penalties, fines, damages, or losses arising from use of, or reliance on, this tool or any report generated with it. Data is stored only in this browser and is not backed up; the user is responsible for saving generated PDFs.`;
+const TY=[['Infiltration basin','i'],['Infiltration trench / bed / berm','i'],['Dry well / seepage pit','s'],['Rain garden / bioretention','b'],['Pervious pavement','p'],['Wet pond / retention basin','w'],['Constructed wetland','w'],['Dry extended detention basin','d'],['Vegetated swale','v'],['Vegetated filter strip / level spreader','v'],['Riparian buffer / landscape restoration','r'],['Underground detention / infiltration system','s'],['Manufactured treatment device','s'],['Cistern / rainwater harvesting','c'],['Vegetated roof','c'],['Other','']];
+const TH={i:'ponding beyond design drawdown, surface clogging, compaction or vehicle traffic, vegetation, inlet/outlet and overflow condition.',b:'plant health and mulch, sediment at inlets, ponding beyond drawdown, scour, invasive or woody growth, overflow structure.',p:'surface clogging or ponding, sediment from adjacent areas, sweeping/vacuuming records, winter sand or salt use, surface damage.',w:'water level, embankment and spillway condition, outlet/riser/trash rack, forebay sediment, algae, invasives, woody growth on embankment, burrowing animals.',d:'outlet or orifice clogging, low-flow channel, sediment accumulation, embankment and spillway, mowing, standing water.',v:'uniform sheet flow, rills or channelization, sediment bars, vegetation density, level spreader lip condition.',r:'encroachment, mowing or clearing, invasive species, planting survival, markers or signage.',s:'sediment depth and standing water in inlets, manholes and observation ports, pipe and structure damage, filter or media condition per manufacturer.',c:'screens and filters, overflow, leaks, roof drainage, vegetation cover (green roofs).'};
+const hint=t=>{const x=TY.find(a=>a[0]==t);return x&&TH[x[1]]?'Typical checks: '+TH[x[1]]:''};
+const SOPT=['Yes (Compliant)','No (Deficiency)','N/A'],CREDS=['Pennsylvania Licensed Professional Engineer (P.E.)','Pennsylvania Licensed Professional Geologist (P.G.)','Licensed Landscape Architect','Certified Professional in Erosion and Sediment Control (CPESC)','Inspector designated in the O&M plan or by the municipality','Other Equivalent Training/Experience (Specify)'];
+let D={},C={},A=[],P=[],sig='';
+try{const s=JSON.parse(localStorage.getItem(CFG.key)||'{}');D=s.D||{};C=s.C||{};A=s.A||[];P=s.P||[];sig=s.sig||''}catch(e){}
+const opts=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
+const F=(id,l,t='text',o={})=>`<label class="f ${o.w||''}"><span>${l}</span>${t=='select'?`<select data-k="${id}"><option value="">Select…</option>${opts(o.o)}</select>`:t=='area'?`<textarea data-k="${id}" rows="2"></textarea>`:`<input data-k="${id}" type="${t}">`}</label>`;
+const CB=(id,l)=>`<label><input type="checkbox" data-k="${id}">${l}</label>`;
+const SEC=(t,b,badge,open)=>`<details ${open?'open':''}><summary>${t}<span class="b" id="${badge}"></span></summary><div class="body">${b}</div></details>`;
+function build(){document.title=CFG.name+' - '+CFG.state;document.querySelector('header h1').textContent=CFG.name+' - '+CFG.state;
+$('#app').innerHTML=
+SEC('A. General & site information',`<div class="grid">${F('permittee','Owner / O&M responsible party')}${F('site','Site / project name')}${F('permit','Permit / NPDES / PCSM plan number (if any)')}${F('ptype','Permit type','select',{o:['PAG-02 General Permit','Individual NPDES Permit','ESCGP','E&S Permit','MS4 / municipal stormwater ordinance only','Other']})}${F('pstat','Permit status','select',{o:['Active (PCSM BMPs installed)','Terminated (NOT approved) - long-term O&M','No permit - ordinance / O&M agreement only','Other']})}${F('plan','PCSM / O&M plan reference and date')}${F('last','Date of last inspection','date')}${F('bmp_id','BMP ID / name')}${F('bmp_type','BMP type','select',{o:TY.map(t=>t[0])})}${F('bmp_loc','BMP location / GPS / lot')}${F('muni','Municipality')}${F('county','County','select',{o:COUNTIES})}${F('date','Inspection date','date')}${F('time','Inspection time','time')}${F('wx','Current weather','select',{o:['Clear/Sunny','Partly Cloudy','Overcast','Light Rain','Heavy Rain','Snow/Sleet','Windy']})}${F('temp','Temperature (°F)','number')}</div>
+<p id="bh" style="font-size:13px;color:var(--mut);margin:8px 0 0"></p><p style="margin:14px 0 0;font-weight:600">Inspection type / trigger</p><div class="cbs">${CB('t_sched','Scheduled O&M inspection (frequency per O&M plan, permit, or ordinance)')}${CB('t_storm','Post-storm / significant rain event (per O&M plan)')}
+<div class="cond grid" data-show="t_storm" hidden>${F('rain','Rainfall amount (inches)','number')}${F('gauge','Rain gauge source','select',{o:['On-site gauge','NOAA/NWS','Local weather station']})}${F('stormend','Date/time storm ended','datetime-local')}</div>
+${CB('t_cap','Corrective action follow-up')}${CB('t_xfer','Change of ownership or responsible party')}${CB('t_req','Municipal, agency, or complaint-driven inspection')}${CB('t_other','Other')}
+<div class="cond" data-show="t_other" hidden>${F('t_other_txt','Specify other trigger')}</div></div>`,'bA',1)+
+SEC('B. Inspector qualifications',`<div class="grid">${F('iname','Inspector name')}${F('icomp','Company / organization')}${F('iphone','Phone','tel')}${F('iemail','Email','email')}${F('cred','Inspector qualification','select',{o:CREDS,w:'full'})}${F('licno','License / certification # (if any)')}</div><div class="cond" data-show="cred_o" hidden>${F('cred_txt','Describe training or experience')}</div><p style="font-size:12px;color:var(--mut);margin:4px 0">Who may inspect, and what qualifications are required, is set by your O&amp;M plan, permit, or local ordinance.</p>`,'bB',1)+
+SEC('C. Post-construction O&M inspection',`<p style="margin:0;font-weight:600">Documents reviewed for this inspection</p><div class="cbs">${CB('g_permit','Permit / NOT (if applicable)')}${CB('g_es','Long-term O&M plan / schedule')}${CB('g_pcsm','Approved PCSM plan and record drawings')}${CB('g_local','Recorded instrument / O&M agreement / local ordinance')}${CB('g_bmp','BMP design or manufacturer O&M criteria')}</div><div class="grid" style="margin:12px 0">${F('bmp_cond','Overall BMP condition','select',{o:['Functioning as designed','Maintenance needed','Not functioning / failed','Could not inspect']})}${F('bmp_obs','Overall observations and maintenance needed','area',{w:'full'})}</div><h3 style="margin:14px 0 4px;font:700 15px system-ui">O&amp;M checklist</h3><div id="chk">${ITEMS.map((x,i)=>`<div class="card" id="c${i+1}"><b>${i+1}. ${esc(x[0])}</b><p>${esc(x[1])}</p><select data-c="${i+1}" data-f="s"><option value="">Select status…</option>${opts(SOPT)}</select><label class="f nt"><span>Notes / location (required for deficiencies)</span><textarea data-c="${i+1}" data-f="n" rows="2"></textarea></label><div class="bar" style="padding:8px 0 0;align-items:center"><label class="btn s" style="min-height:40px;font-size:14px">Add photo<input type="file" accept="image/*" multiple data-ph="${i+1}" hidden></label><span class="b" id="pn${i+1}"></span></div></div>`).join('')}</div>${F('extra','Additional permit-, plan-, ordinance- or BMP-specific items inspected (not covered above)','area',{w:'full'})}`,'bC',1)+
+SEC('D. Corrective action log',`<div class="warn" id="dw" hidden></div><p style="font-size:13px;color:var(--mut);margin:0">Repair and maintenance timeframes come from your O&amp;M plan, permit, recorded instrument, or local ordinance. Set a target date for each item and note the basis for it.</p><div id="acts"></div><div class="bar" style="padding-bottom:0"><button id="addA">+ Add Corrective Action Item</button><button class="s" id="addF">Add rows for flagged items</button></div>`,'bD',1)+
+SEC('E. Site photographs',`<p style="margin:0 0 8px;font-size:14px">Take a photo or add several from your gallery. Photos can also be added to a specific item in Section C. Each photo is compressed to keep the PDF small.</p><div class="bar" style="padding:0 0 8px"><label class="btn">Take photo<input type="file" id="pc" accept="image/*" capture="environment" hidden></label><label class="btn s">Add from gallery<input type="file" id="pf" accept="image/*" multiple hidden></label></div><div id="phs"></div>`,'bE',1)+
+SEC('F. Qualified inspector certification & signature',`<p class="cert">${CERT}</p><p style="font-size:12px;color:var(--mut);margin:4px 0">Standard certification wording is included for convenience. Confirm that it, and who may sign, match what your permit or plan requires.</p><canvas id="sig" width="700" height="240"></canvas><div class="bar" style="padding:8px 0"><button class="s" id="clrS">Clear Signature</button></div><div class="grid">${F('sname','Printed name')}${F('stitle','Title')}${F('sdate','Signature date','date')}</div>`,'bF',1)+
+`<div class="bar"><button id="pdf">Generate & Download PDF</button><button class="s" id="prt">Print / Save as PDF (backup)</button><button class="d" id="clr">Clear Form</button></div><footer class="lg">${NOTICE}<p><b>Disclaimer and limitation of liability.</b> ${LIAB}</p><label><input type="checkbox" data-k="ack">I have read and accept the notice and disclaimer above.</label></footer>`;
+document.querySelectorAll('[data-k]').forEach(e=>{const v=D[e.dataset.k];e.type=='checkbox'?e.checked=!!v:e.value=(v==null?'':v)});
+document.querySelectorAll('[data-c]').forEach(e=>{e.value=(C[e.dataset.c]||{})[e.dataset.f]||''});
+rA();rP();initSig();upd()}
+function rA(){$('#acts').innerHTML=A.map((a,i)=>`<div class="card def"><div class="grid">
+<label class="f"><span>Related checklist item #</span><select data-a="${i}.item"><option value="">Select…</option>${ITEMS.map((_,n)=>`<option ${a.item==n+1?'selected':''}>${n+1}</option>`).join('')}</select></label>
+<label class="f"><span>Location / component</span><input data-a="${i}.loc" value="${esc(a.loc)}"></label>
+<label class="f full"><span>Deficiency description</span><textarea data-a="${i}.desc" rows="2">${esc(a.desc)}</textarea></label>
+<label class="f full"><span>Corrective action required</span><textarea data-a="${i}.act" rows="2">${esc(a.act)}</textarea></label>
+<label class="f"><span>Date identified</span><input type="date" data-a="${i}.ident" value="${esc(a.ident)}"></label>
+<label class="f"><span>Target completion date</span><input type="date" data-a="${i}.target" value="${esc(a.target)}"></label>
+<label class="f"><span>Status</span><select data-a="${i}.status">${['Open / Pending','In Progress','Completed'].map(s=>`<option ${a.status==s?'selected':''}>${s}</option>`).join('')}</select></label>
+<label class="f"><span>Date completed</span><input type="date" data-a="${i}.done" value="${esc(a.done)}"></label></div>
+<button class="s" style="margin-top:8px" data-del="${i}">Remove item</button></div>`).join('')}
+const newA=(item='')=>({item,loc:'',desc:'',act:'',ident:D.date||'',target:'',status:'Open / Pending',done:''});
+function rP(){$('#phs').innerHTML=P.map((p,i)=>`<div class="ph"><img src="${p.src}" alt="Photo ${i+1}"><div><input data-p="${i}.cap" placeholder="Caption" value="${esc(p.cap)}"><select data-p="${i}.item" style="margin-top:6px"><option value="">General site photo</option>${ITEMS.map((x,n)=>`<option value="${n+1}" ${p.item==n+1?'selected':''}>Item ${n+1}: ${esc(x[0])}</option>`).join('')}</select><input type="datetime-local" data-p="${i}.dt" value="${esc(p.dt)}" style="margin-top:6px"><button class="s" style="margin-top:6px" data-delp="${i}">Remove</button></div></div>`).join('')}
+function upd(){
+const defs=[];let y=0,n=0,na=0;
+for(let i=1;i<=ITEMS.length;i++){const c=C[i]||{},s=c.s||'',el=$('#c'+i);const d=s.startsWith('No');
+el.className='card '+(s.startsWith('Yes')?'ok':d?'def':s=='N/A'?'na':'');el.querySelector('.nt').hidden=!(d||c.n);const pn=P.filter(p=>p.item==i).length,pe=$('#pn'+i);pe.textContent=pn+' photo'+(pn>1?'s':'');pe.hidden=!pn;
+if(s.startsWith('Yes'))y++;else if(d){n++;defs.push(i)}else if(s=='N/A')na++}
+const miss=defs.filter(i=>!A.some(a=>a.item==i));
+$('#dw').hidden=!miss.length;$('#dw').textContent=miss.length?`Deficient item${miss.length>1?'s':''} #${miss.join(', #')} ${miss.length>1?'have':'has'} no corrective action yet.`:'';
+$('#addF').hidden=!miss.length;$('#addA').className=miss.length?'pulse':'';
+const open=A.filter(a=>a.status!='Completed').length,left=ITEMS.length-y-n-na;
+$('#bC').textContent=`${y+n+na}/${ITEMS.length}`;$('#bC').className='b '+(n?'n':left?'w':'y');
+$('#bD').textContent=A.length?`${open} open`:'none';$('#bD').className='b '+(open?'w':'y');$('#bE').textContent=P.length;
+$('#sum').innerHTML=`<span class="b y">${y} compliant</span><span class="b n">${n} deficient</span><span class="b">${na} N/A</span><span class="b w">${left} unanswered</span>`;
+$('#bh').textContent=hint(D.bmp_type);const cr=(D.cred||'').startsWith('Other');
+document.querySelectorAll('[data-show]').forEach(e=>{const k=e.dataset.show;e.hidden=!(k=='cred_o'?cr:D[k])})}
+function save(){try{localStorage.setItem(CFG.key,JSON.stringify({D,C,A,P,sig}))}catch(e){try{localStorage.setItem(CFG.key,JSON.stringify({D,C,A,P:[],sig}));toast('Photos too large to auto-save; generate the PDF before closing.')}catch(x){}}}
+function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms)}
+const H=e=>{const t=e.target,d=t.dataset;
+if(d.k)D[d.k]=t.type=='checkbox'?t.checked:t.value;
+else if(d.c){(C[d.c]=C[d.c]||{})[d.f]=t.value}
+else if(d.a){const[i,f]=d.a.split('.');A[i][f]=t.value}
+else if(d.p){const[i,f]=d.p.split('.');P[i][f]=t.value}else return;
+upd();save()};['input','change'].forEach(v=>document.addEventListener(v,H));
+document.addEventListener('click',e=>{const t=e.target,d=t.dataset;
+if(t.id=='addA'){A.push(newA());rA();upd();save()}
+if(t.id=='addF'){for(let i=1;i<=ITEMS.length;i++)if(((C[i]||{}).s||'').startsWith('No')&&!A.some(a=>a.item==i)){const a=newA(i);a.desc=C[i].n||'';A.push(a)}rA();upd();save()}
+if(d.del!==undefined){A.splice(+d.del,1);rA();upd();save()}
+if(d.delp!==undefined){P.splice(+d.delp,1);rP();upd();save()}
+if(t.id=='clr'&&confirm('Clear every field, photo and signature? This cannot be undone.')){localStorage.removeItem(CFG.key);location.reload()}
+if(t.id=='pdf')makePDF();if(t.id=='prt')makePDF(true)});
+document.addEventListener('change',e=>{const it=e.target.dataset.ph||'';if(!['pf','pc'].includes(e.target.id)&&e.target.dataset.ph===undefined)return;
+[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1100,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+const z=new Date(f.lastModified||Date.now());z.setMinutes(z.getMinutes()-z.getTimezoneOffset());
+P.push({src:c.toDataURL('image/jpeg',.65),cap:'',dt:z.toISOString().slice(0,16),item:it,w:c.width,h:c.height});rP();upd();save()};im.onerror=()=>toast('Could not read that photo. Try a JPEG or retake it.');im.src=r.result};r.onerror=()=>toast('Could not read that photo.');r.readAsDataURL(f)});e.target.value=''});
+function initSig(){const c=$('#sig'),x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.strokeStyle='#111';let dn=0;
+if(sig){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=sig}
+const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{dn=1;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
+c.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
+c.onpointerup=c.onpointercancel=()=>{if(dn){dn=0;sig=c.toDataURL('image/png');save()}};
+$('#clrS').onclick=()=>{x.clearRect(0,0,c.width,c.height);sig='';save()}}
+async function deliver(b,fn){try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:fn,data:b});toast('PDF saved: '+fn);return}}catch(e){if(e&&e.code==='declined')return}
+const u=URL.createObjectURL(b),f=new File([b],fn,{type:'application/pdf'});
+if(!(navigator.maxTouchPoints>1)){const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('PDF downloaded: '+fn);return}
+const o=document.createElement('div');o.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px';
+o.innerHTML=`<div style="background:#fff;border-radius:10px;padding:16px;max-width:360px;width:100%"><b>PDF ready</b><p style="word-break:break-all;font-size:14px">${esc(fn)}</p><div class="bar"><button id="shr">Share / Save to Files</button><a class="btn s" href="${u}" target="_blank" rel="noopener">Open PDF</a><button class="s" id="cls">Close</button></div></div>`;
+document.body.appendChild(o);
+o.querySelector('#shr').onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:fn});else o.querySelector('a').click()}catch(e){}};
+o.querySelector('#cls').onclick=()=>o.remove()}
+function makePDF(pr){try{if(!D.ack){toast('Accept the disclaimer at the bottom of the form first.');document.querySelector('[data-k=ack]').scrollIntoView({block:'center'});return}
+if(!D.permit&&!confirm('No permit number entered. Continue? The file will be named NoPermit_Inspection_….pdf'))return;
+if(!sig&&!confirm('The certification has not been signed. Generate the PDF anyway?'))return;
+const dt=D.date||new Date().toISOString().slice(0,10),fn=`${(D.permit||'NoPermit').replace(/[^\w-]/g,'')}_Inspection_${dt}.pdf`;
+const dim=p=>{if(!p.w)return'width:3.2in';const k=Math.min(3.2/p.w,2.4/p.h);return`width:${(p.w*k).toFixed(2)}in;height:${(p.h*k).toFixed(2)}in`};
+const kv=(a)=>`<table class="kv">${a.map(r=>`<tr class="avoid"><th>${r[0]}</th><td>${esc(r[1])||'&nbsp;'}</td></tr>`).join('')}</table>`;
+const trig=[['t_sched','Scheduled O&M inspection'],['t_storm','Post-storm / significant rain event'],['t_cap','Corrective action follow-up'],['t_xfer','Change of ownership or responsible party'],['t_req','Municipal, agency, or complaint-driven'],['t_other','Other: '+(D.t_other_txt||'')]].filter(x=>D[x[0]]).map(x=>x[1]);
+const st=D.t_storm?[['Rainfall (in)',D.rain],['Rain gauge source',D.gauge],['Storm ended',(D.stormend||'').replace('T',' ')]]:[];
+const gd=[['g_permit','Permit / NOT'],['g_es','Long-term O&M plan / schedule'],['g_pcsm','Approved PCSM plan and record drawings'],['g_local','Recorded instrument / O&M agreement / local ordinance'],['g_bmp','BMP design or manufacturer O&M criteria']].filter(x=>D[x[0]]).map(x=>x[1]).join('; ');
+const cred=(D.cred||'')+(D.cred_txt?' — '+D.cred_txt:'');
+const h=`<style>#rep{font:11px/1.35 'Times New Roman',serif;color:#000}#rep h1{font-size:13px;text-align:center;margin:0;line-height:1.4}#rep h2{font-size:12px;background:#d9d9d9;border:1px solid #000;padding:3px 6px;margin:14px 0 6px;page-break-after:avoid}
+#rep table{width:100%;border-collapse:collapse}#rep th,#rep td{border:1px solid #555;padding:3px 5px;text-align:left;vertical-align:top}#rep th{background:#efefef;width:30%}#rep .t th{width:auto}#rep .avoid,#rep tr{page-break-inside:avoid}
+#rep .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#rep figure{margin:0;border:1px solid #555;padding:4px;page-break-inside:avoid}#rep img.p{display:block;margin:0 auto}#rep figcaption{font-size:10px}
+#rep .sg{border:1px solid #000;padding:8px;margin-top:8px;page-break-inside:avoid}</style>
+<div id="rep"><h1>${CFG.name} - ${CFG.state}<br>POST-CONSTRUCTION STORMWATER BMP INSPECTION REPORT</h1><p style="text-align:center;font-size:9px;margin:3px 0 0">Generated with ${CFG.name}. Not an official ${CFG.agency} form; not reviewed, approved, certified, or endorsed by the agency. Requirements vary by permit, approved plans, local ordinance, and BMP type.</p>
+<h2>A. General &amp; Site Information</h2>${kv([['Owner / O&M responsible party',D.permittee],['Site / project',D.site],['Permit / plan number',D.permit],['Permit type / status',[D.ptype,D.pstat].filter(Boolean).join(' / ')],['PCSM / O&M plan',D.plan],['Date of last inspection',D.last],['BMP ID / name',D.bmp_id],['BMP type',D.bmp_type],['BMP location',D.bmp_loc],['Municipality / County',[D.muni,D.county&&D.county+' County'].filter(Boolean).join(', ')],['Inspection date / time',(D.date||'')+' '+(D.time||'')],['Weather / temperature',(D.wx||'')+(D.temp?', '+D.temp+' °F':'')],['Inspection type',trig.join('; ')],...st])}
+<h2>B. Inspector Qualifications</h2>${kv([['Inspector',D.iname],['Company',D.icomp],['Phone / email',[D.iphone,D.iemail].filter(Boolean).join(' / ')],['Qualification / license #',cred+(D.licno?' — #'+D.licno:'')]])}
+<h2>C. Post-Construction O&amp;M Inspection</h2><p style="margin:0 0 4px"><b>Documents reviewed:</b> ${gd||'None indicated'}. This checklist is a general template; requirements vary by permit, approved plans, local ordinance, and BMP type.</p><p><b>Overall BMP condition:</b> ${esc(D.bmp_cond)||'Not recorded'}<br><b>Observations:</b> ${esc(D.bmp_obs)||'None recorded'}</p><table class="t"><tr><th style="width:4%">#</th><th>Item</th><th style="width:16%">Status</th><th style="width:30%">Notes / location</th></tr>${ITEMS.map((x,i)=>{const c=C[i+1]||{};return`<tr><td>${i+1}</td><td><b>${esc(x[0])}.</b> ${esc(x[1])}</td><td>${c.s?(c.s.startsWith('No')?'<b>'+esc(c.s)+'</b>':esc(c.s)):'Not answered'}</td><td>${esc(c.n)}</td></tr>`}).join('')}</table>
+${D.extra?`<p class="avoid"><b>Additional permit/plan/ordinance/BMP-specific items:</b> ${esc(D.extra)}</p>`:''}<h2>D. Corrective Action Log</h2>${A.length?A.map((a,i)=>`<div class="avoid" style="margin-bottom:6px">${kv([['Action '+(i+1)+' — checklist item #',a.item],['Location / component',a.loc],['Deficiency',a.desc],['Corrective action',a.act],['Identified / target',a.ident+' / '+a.target],['Status / completed',a.status+(a.done?' — '+a.done:'')]])}</div>`).join(''):'<p>No corrective actions recorded.</p>'}
+<h2>E. Site Photographs</h2>${P.length?`<div class="pg">${P.map((p,i)=>`<figure><img class="p" style="${dim(p)}" src="${p.src}"><figcaption><b>Photo ${i+1}</b>${p.item?' - Checklist item '+p.item+' ('+esc(ITEMS[p.item-1][0])+')':''} (${esc((p.dt||'').replace('T',' '))}): ${esc(p.cap)}</figcaption></figure>`).join('')}</div>`:'<p>No photographs attached.</p>'}
+<h2>F. Qualified Inspector Certification &amp; Signature</h2><div class="sg"><p style="margin-top:0">${CERT}</p>${sig?`<img src="${sig}" style="height:.9in;display:block">`:'<div style="height:.9in"></div>'}<div style="border-top:1px solid #000;padding-top:3px">Signature</div><p>Printed name: ${esc(D.sname)} &nbsp; Title: ${esc(D.stitle)} &nbsp; Date: ${esc(D.sdate)}</p></div><p class="avoid" style="font-size:8.5px;margin-top:10px;border-top:1px solid #000;padding-top:4px">${NOTICE.replace(/<[^>]+>/g,'')}<br><br><b>Disclaimer and limitation of liability.</b> ${LIAB}</p></div>`;
+const w=$('#rw');w.innerHTML=h;if(pr){document.body.classList.add('pr');window.addEventListener('afterprint',()=>{document.body.classList.remove('pr');w.innerHTML=''},{once:true});setTimeout(()=>window.print(),300);return}if(typeof html2pdf==='undefined'){toast('PDF library did not load (internet needed). Use the Print / Save as PDF backup button.',9000);return}const el=w.querySelector('#rep'),hp=el.scrollHeight,sc=Math.max(.5,Math.floor(Math.min(2,Math.sqrt(1.4e7/(720*hp)),15000/hp)*20)/20);toast('Building PDF…');
+html2pdf().set({margin:[.5,.5,.6,.5],filename:fn,image:{type:'jpeg',quality:.85},html2canvas:{scale:sc,useCORS:true,backgroundColor:'#fff'},jsPDF:{unit:'in',format:'letter',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','figure','.avoid','.sg','h2']}})
+.from(el).toPdf().get('pdf').then(p=>{const n=p.internal.getNumberOfPages();for(let i=1;i<=n;i++){p.setPage(i);p.setFontSize(8);p.setTextColor(90);p.text(((D.permit||'')+' | '+(D.site||'')).slice(0,32),.5,10.65);p.text(CFG.name+' - '+CFG.state+' (not an official agency form)',4.25,10.65,{align:'center'});p.text('Page '+i+' of '+n,8,10.65,{align:'right'})}}).outputPdf('blob').then(b=>{w.innerHTML='';deliver(b,fn)}).catch(e=>toast('PDF failed: '+(e&&e.message||e)+'. Try the Print / Save as PDF backup button.',9000))}catch(e){toast('PDF error: '+e.message+'. Try the Print / Save as PDF backup button.',9000)}}
+build();if(window.claude)$('#prt').hidden=true;
+</script></body></html>
